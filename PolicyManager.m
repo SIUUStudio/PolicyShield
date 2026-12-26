@@ -77,7 +77,7 @@ static NSObject *gLock;
 + (NSDictionary *)loadValues {
     NSDictionary *file = PSHReadPrefs();
     if (!file) { // v1 rules file
-        file = PSHReadFile(ROOT_PATH_NS(@"/var/mobile/Library/Preferences/com.policyshield.rules.plist"));
+        file = PSHReadFile(PSHRootPath(@"/var/mobile/Library/Preferences/com.policyshield.rules.plist"));
         if (file && [file[@"spoofUserAgent"] isKindOfClass:NSString.class]) {
             NSMutableDictionary *migrated = [file mutableCopy];
             migrated[@"userAgentPreset"] = @"custom";
