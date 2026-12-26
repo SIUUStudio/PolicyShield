@@ -1,13 +1,14 @@
-# PolicyShield 4.0
+# PolicyShield 4.1
 
-Local privacy and security hardening for rootless jailbroken iOS. No subscription, no PolicyShield server, and it leaves the VPN slot free.
+Local privacy and security hardening for jailbroken iOS, rootless (15+) and rootful (13–14). No subscription, no PolicyShield server, and it leaves the VPN slot free.
 
-> **Status:** Tested on iPad 9th gen, iPadOS 16.5. Rough edges may remain.
+> **Status:** 4.1 builds both packages. Rootful iOS 13–14 has not been tested on a device.
 
 ## Requirements
 
-- Rootless jailbreak
-- iOS 15.0 or later (Lockdown restrictions need iOS 16)
+- Rootless jailbreak on iOS 15 or later (`iphoneos-arm64` package), or rootful jailbreak on iOS 13–14 (`iphoneos-arm` package)
+- Selective JIT Lockdown needs iOS 16; on older versions only its pop-up blocking applies
+- On iOS 13, photo metadata removal may not apply to Safari uploads
 - `mobilesubstrate` (or a compatible provider such as ElleKit) and `preferenceloader`
 
 ## Presets
@@ -94,15 +95,16 @@ PolicyShield's own download is the blocklist update, which connects to GitHub.
 
 ## Building
 
-**GitHub Actions:** run **Build PolicyShield**, then download the `PolicyShield-rootless-deb` artifact.
+**GitHub Actions:** run **Build PolicyShield**, then download `PolicyShield-rootless-deb` or `PolicyShield-rootful-deb`.
 
-**macOS:** install Xcode, [Theos](https://theos.dev), `ldid`, `dpkg`, GNU Make and `iPhoneOS16.5.sdk` from [theos/sdks](https://github.com/theos/sdks), then run this with GNU Make:
+**Manually:** you need [Theos](https://theos.dev), `ldid`, `dpkg` and `iPhoneOS16.5.sdk` from [theos/sdks](https://github.com/theos/sdks).
 
 ```sh
-make clean package FINALPACKAGE=1
+make clean package FINALPACKAGE=1              # rootless: on macOS with Xcode
+make clean package FINALPACKAGE=1 ROOTFUL=1    # rootful: Linux toolchain or Xcode 11.7
 ```
 
-The package is written to `packages/`. Install it and respring.
+The two need different arm64e ABIs, so don't swap the toolchains.
 
 ## License
 
