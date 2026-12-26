@@ -1,6 +1,7 @@
 #!/bin/sh
 # Settings runs as mobile, so the preferences folder must be writable by it.
-DIR=/var/jb/var/mobile/Library/Preferences
+DIR=/var/mobile/Library/Preferences
+[ -d /var/jb ] && DIR=/var/jb$DIR
 mkdir -p "$DIR"
 chown mobile:mobile "$DIR"
 exit 0
