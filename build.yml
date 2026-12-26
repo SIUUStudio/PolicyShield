@@ -1,0 +1,62 @@
+name: Build PolicyShield
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      THEOS: ${{ github.workspace }}/../theos
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: brew install ldid dpkg make
+
+      - name: Install Theos and the iOS SDK
+        run: |
+          git clone --recursive --depth 1 --shallow-submodules https://github.com/theos/theos.git "$THEOS"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$RUNNER_TEMP/sdks"
+          git -C "$RUNNER_TEMP/sdks" sparse-checkout set iPhoneOS16.5.sdk
+          cp -R "$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk" "$THEOS/sdks/"
+
+      - name: Build package
+        run: |
+          export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
+          make clean package FINALPACKAGE=1
+
+      - name: Verify arm64e ABI
+        run: |
+          mkdir verify && dpkg-deb -x packages/*.deb verify
+          python3 - <<'PY'
+          import pathlib, struct, sys
+          checked = 0
+          for path in pathlib.Path('verify').rglob('*'):
+              if not path.is_file():
+                  continue
+              data = path.read_bytes()
+              if data[:4] != b'\xca\xfe\xba\xbe':
+                  continue
+              for i in range(struct.unpack('>I', data[4:8])[0]):
+                  cpu, sub = struct.unpack('>II', data[8 + i * 20:16 + i * 20])
+                  if cpu == 0x0100000C and (sub & 0x00FFFFFF) == 2:
+                      checked += 1
+                      if not sub & 0x80000000:
+                          sys.exit(f'{path}: old arm64e ABI')
+          if checked < 4:
+              sys.exit(f'expected 4 arm64e slices, found {checked}')
+          print(f'{checked} arm64e slices use the current ABI')
+          PY
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PolicyShield-rootless-deb
+          path: packages/*.deb
+          if-no-files-found: error
