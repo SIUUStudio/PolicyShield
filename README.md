@@ -1,2 +1,105 @@
-# PolicyShield
-Local privacy and security hardening for rootless iOS 15+: domain sinkhole, link scam guard, photo GPS stripper and Safari protections. No subscription, no VPN slot.
+# PolicyShield 4.0
+
+Local privacy and security hardening for rootless jailbroken iOS. No subscription, no PolicyShield server, and it leaves the VPN slot free.
+
+> **Status:** 4.0 builds, but its new features have not yet been verified on a device.
+
+## Requirements
+
+- Rootless jailbreak
+- iOS 15.0 or later (Lockdown restrictions need iOS 16)
+- `mobilesubstrate` (or a compatible provider such as ElleKit) and `preferenceloader`
+
+## Presets
+
+Settings are under **Settings → PolicyShield**. The default is **Strict**. Changing any switch in a preset shows it as Custom.
+
+| Feature | Balanced | Strict | Paranoid |
+|---|:-:|:-:|:-:|
+| Tracking parameter removal | ✓ | ✓ | ✓ |
+| Punycode warnings | ✓ | ✓ | ✓ |
+| Mail remote image blocking | ✓ | ✓ | ✓ |
+| Domain sinkhole | ✓ | ✓ | ✓ |
+| Photo metadata removal | ✓ | ✓ | ✓ |
+| Selective JIT Lockdown | | ✓ | ✓ |
+| Notification sanitizer | | ✓ | ✓ |
+| HTTPS-Only | | ✓ | ✓ |
+| WebRTC and device guard | | ✓ | ✓ |
+| Link preview guard | | ✓ | ✓ |
+| Block all previews and shorteners | | | ✓ |
+| Clipboard guard | | | ✓ |
+| User-agent spoofing (Mobile Chrome) | | | ✓ |
+| Research decoys | | | ✓ |
+
+## Network protection
+
+### Domain sinkhole
+Blocks listed ad, tracker and phishing domains, including their subdomains, in Safari and third-party apps. It works at three points: `getaddrinfo`, `NSURLSession` and WebKit content rules.
+
+- A small built-in list is active before the first download.
+- **Update Community Phishing/Tracker Blocklist** downloads [StevenBlack/hosts](https://github.com/StevenBlack/hosts) and the [Block List Project phishing list](https://github.com/blocklistproject/Lists) over HTTPS. Updates are manual.
+- Add your own domains under **Blocked**.
+
+## Web protection (Safari and Mail web views)
+
+- **Tracking removal:** strips `utm_*`, `fbclid`, `gclid` and similar parameters.
+- **Punycode warnings:** flags names that can imitate other sites.
+- **HTTPS-Only:** tries HTTPS first and asks before using HTTP.
+- **Selective JIT Lockdown:** applies Lockdown Mode restrictions to untrusted sites and blocks automatic pop-ups.
+- **WebRTC and device guard:** restricts WebRTC to relay connections and hides media devices on untrusted sites. Video calls may fail.
+- **User agent:** Default, Desktop Safari, Mobile Chrome or Custom, for untrusted sites.
+
+## Links and messages
+
+- **Link preview guard:** in Messages and third-party apps that use Apple's LinkPresentation, allows previews only for trusted, unsuspicious links.
+- **Suspicious link warnings:** Safari and Messages warn about untrusted Punycode, public IP address and shortened links.
+- **Paranoid blocking:** blocks all link previews, and blocks known URL shorteners. This breaks `t.co` links from X.
+
+iMessage previews are normally built by the sender's device. Messages coverage is best-effort, since it may use private calls that these hooks miss.
+
+## Photo metadata removal
+
+Removes GPS location and camera details from image copies loaded by Safari and third-party apps. Your photo library is not changed. If metadata can't be removed, the image load fails instead of sharing it.
+
+Videos are not covered.
+
+## Mail, notifications and clipboard
+
+- **Mail images:** blocks remote images in Mail.
+- **Notification sanitizer:** removes untrusted links and attachments from data passed to app notification extensions, and limits the attachment types they can add.
+- **Clipboard guard:** blocks reads in third-party apps without a recent tap. This can break paste and code autofill.
+- **Copy cleaning:** strips tracking parameters from links copied in Safari and third-party apps.
+
+## Experimental
+
+**Research decoys** add fake virtualization markers to web content processes. They may destabilize pages and are not proven to stop any attack.
+
+## Controls and data
+
+- **Enable PolicyShield:** master switch.
+- **Trusted Domains:** skip most protections, including the sinkhole. Defaults to `apple.com, icloud.com`.
+- **Exempt Apps:** separate bundle ID lists for the clipboard guard, and for the sinkhole and photo stripping.
+- **Recent Blocked Activity:** up to 50 recent events. Stored on the device, without full URLs.
+- **Copy / Import Rules:** backs up trusted domains through the clipboard.
+- **Reset to Defaults:** restores all settings.
+
+PolicyShield's own download is the blocklist update, which connects to GitHub.
+
+## Limitations
+
+- The sinkhole does not cover Mail, other system apps or app extensions.
+- In-app web views may load a first page before content rules are ready.
+- If an app's sandbox can't read PolicyShield's files, default protections stay on there, and custom domains, exemptions and the downloaded list may not apply.
+- Blocklists are never complete. Keep iOS updated where you can and check links before opening them.
+
+## Building
+
+**GitHub Actions:** run **Build PolicyShield**, then download the `PolicyShield-rootless-deb` artifact.
+
+**macOS:** install Xcode, [Theos](https://theos.dev), `ldid`, `dpkg`, GNU Make and `iPhoneOS16.5.sdk` from [theos/sdks](https://github.com/theos/sdks), then run this with GNU Make:
+
+```sh
+make clean package FINALPACKAGE=1
+```
+
+The package is written to `packages/`. Install it and respring.
