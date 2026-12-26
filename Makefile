@@ -1,7 +1,13 @@
-THEOS_PACKAGE_SCHEME = rootless
+# Default: rootless, iOS 15+. ROOTFUL=1: rootful, iOS 13+.
+# Rootful needs the old arm64e ABI: build it with the Linux toolchain or Xcode 11.7.
 ARCHS = arm64 arm64e
 # Preferences.framework is private: build with an SDK from github.com/theos/sdks.
+ifeq ($(ROOTFUL),1)
+TARGET = iphone:clang:16.5:13.0
+else
+THEOS_PACKAGE_SCHEME = rootless
 TARGET = iphone:clang:16.5:15.0
+endif
 INSTALL_TARGET_PROCESSES = Preferences MobileSafari MobileMail MobileSMS
 
 include $(THEOS)/makefiles/common.mk
@@ -20,7 +26,7 @@ PolicyShieldClipboard_FRAMEWORKS = UIKit Foundation QuartzCore
 PolicyShieldShields_FILES = PolicyManager.m EventLogger.m Blocklist.m NetworkHooks.xm MessageHooks.xm MediaHooks.xm
 # Safari loads all three dylibs, so each needs its own class names.
 PolicyShieldShields_CFLAGS = -fobjc-arc -Wall -DPSPolicy=PSShieldPolicy -DPSEventLog=PSShieldEventLog -DPSPolicyDidChangeNotification=PSShieldPolicyDidChangeNotification -DPSBlocklist=PSShieldBlocklist
-PolicyShieldShields_FRAMEWORKS = UIKit Foundation WebKit LinkPresentation ImageIO UniformTypeIdentifiers
+PolicyShieldShields_FRAMEWORKS = UIKit Foundation WebKit LinkPresentation ImageIO MobileCoreServices
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
