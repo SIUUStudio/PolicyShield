@@ -103,3 +103,7 @@ make clean package FINALPACKAGE=1
 ```
 
 The package is written to `packages/`. Install it and respring.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Downloaded blocklists belong to their own projects and licenses.
