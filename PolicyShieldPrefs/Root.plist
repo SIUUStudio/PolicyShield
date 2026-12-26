@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>PolicyShield</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Security Preset</string>
+			<key>footerText</key>
+			<string>Balanced: tracker stripping, Punycode warnings, Mail image blocking, domain sinkhole and photo metadata removal. Strict adds JIT Lockdown, notification sanitizer, HTTPS-Only, WebRTC guard and the link preview guard. Paranoid adds shortener and preview blocking, clipboard guard, user-agent spoofing and experimental decoys, and can break apps.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSegmentCell</string>
+			<key>key</key>
+			<string>securityPreset</string>
+			<key>id</key>
+			<string>securityPreset</string>
+			<key>default</key>
+			<string>strict</string>
+			<key>validValues</key>
+			<array>
+				<string>balanced</string>
+				<string>strict</string>
+				<string>paranoid</string>
+				<string>custom</string>
+			</array>
+			<key>validTitles</key>
+			<array>
+				<string>Balanced</string>
+				<string>Strict</string>
+				<string>Paranoid</string>
+				<string>Custom</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>label</key>
+			<string>Recent Blocked Activity</string>
+			<key>detail</key>
+			<string>PSHActivityController</string>
+			<key>isController</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Changes apply to new page loads and notifications.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Enable PolicyShield</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Web</string>
+			<key>footerText</key>
+			<string>Lockdown needs iOS 16 or later and may break some sites. Punycode warnings also appear for legitimate non-Latin domains.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Selective JIT Lockdown</string>
+			<key>key</key>
+			<string>blockJITForUntrustedDomains</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Strip Tracking Parameters</string>
+			<key>key</key>
+			<string>stripTrackingParameters</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Punycode Phishing Shield</string>
+			<key>key</key>
+			<string>blockPunycode</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>HTTPS-Only</string>
+			<key>key</key>
+			<string>httpsOnly</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>WebRTC and Device Guard</string>
+			<key>key</key>
+			<string>webrtcGuard</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Domain Sinkhole</string>
+			<key>footerText</key>
+			<string>Blocks listed domains in Safari and third-party apps. A small built-in list works until you download the full one. Trusted domains are never blocked.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Block Trackers and Phishing</string>
+			<key>key</key>
+			<string>domainSinkhole</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Blocked</string>
+			<key>key</key>
+			<string>customBlockedDomains</string>
+			<key>default</key>
+			<string></string>
+			<key>placeholder</key>
+			<string>ads.example.com</string>
+			<key>noAutoCorrect</key>
+			<true/>
+			<key>autoCaps</key>
+			<string>none</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Update Community Phishing/Tracker Blocklist</string>
+			<key>action</key>
+			<string>updateBlocklist</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Links and Messages</string>
+			<key>footerText</key>
+			<string>The preview guard allows previews only for trusted domains and warns about risky links. Blocking all previews also blocks known URL shorteners.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Link Preview Guard</string>
+			<key>key</key>
+			<string>linkPreviewGuard</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Block All Previews and Shorteners</string>
+			<key>key</key>
+			<string>blockExternalPreviews</string>
+			<key>default</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Photo Sharing</string>
+			<key>footerText</key>
+			<string>Removes location and camera details from image copies given to Safari and third-party apps. Your library is not changed. Videos are not covered.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Strip Photo Metadata</string>
+			<key>key</key>
+			<string>stripPhotoMetadata</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Bundle IDs of apps that skip the sinkhole and metadata removal.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Exempt Apps</string>
+			<key>key</key>
+			<string>shieldExemptApps</string>
+			<key>default</key>
+			<string></string>
+			<key>placeholder</key>
+			<string>com.example.app</string>
+			<key>noAutoCorrect</key>
+			<true/>
+			<key>autoCaps</key>
+			<string>none</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Trusted Domains</string>
+			<key>footerText</key>
+			<string>Comma-separated full domains, such as example.com. Subdomains are included.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Domains</string>
+			<key>key</key>
+			<string>trustedDomains</string>
+			<key>default</key>
+			<string>apple.com, icloud.com</string>
+			<key>placeholder</key>
+			<string>example.com, example.org</string>
+			<key>noAutoCorrect</key>
+			<true/>
+			<key>autoCaps</key>
+			<string>none</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>User Agent</string>
+			<key>footerText</key>
+			<string>Applies to untrusted sites only. The custom string is used when Custom is selected.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>label</key>
+			<string>Preset</string>
+			<key>key</key>
+			<string>userAgentPreset</string>
+			<key>default</key>
+			<string>default</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>validValues</key>
+			<array>
+				<string>default</string>
+				<string>safari-mac</string>
+				<string>chrome-ios</string>
+				<string>custom</string>
+			</array>
+			<key>validTitles</key>
+			<array>
+				<string>Default</string>
+				<string>Desktop Safari</string>
+				<string>Mobile Chrome</string>
+				<string>Custom</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Custom</string>
+			<key>key</key>
+			<string>spoofUserAgent</string>
+			<key>default</key>
+			<string></string>
+			<key>placeholder</key>
+			<string>Mozilla/5.0 ...</string>
+			<key>noAutoCorrect</key>
+			<true/>
+			<key>autoCaps</key>
+			<string>none</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Mail and Notifications</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Block Remote Mail Images</string>
+			<key>key</key>
+			<string>blockRemoteImagesInMail</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Notification Sanitizer</string>
+			<key>key</key>
+			<string>interceptNotificationExtensions</string>
+			<key>default</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Clipboard</string>
+			<key>footerText</key>
+			<string>Blocks reads in third-party apps without a recent tap. This can break paste or code autofill. Add bundle IDs to exempt apps.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Clipboard Snooping Guard</string>
+			<key>key</key>
+			<string>clipboardGuard</string>
+			<key>default</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>label</key>
+			<string>Exempt Apps</string>
+			<key>key</key>
+			<string>clipboardExemptApps</string>
+			<key>default</key>
+			<string></string>
+			<key>placeholder</key>
+			<string>com.example.app</string>
+			<key>noAutoCorrect</key>
+			<true/>
+			<key>autoCaps</key>
+			<string>none</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Experimental</string>
+			<key>footerText</key>
+			<string>Warning: fake virtualization/Corellium markers in web content processes. May destabilize pages and is not proven to stop any payload.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Research Decoys</string>
+			<key>key</key>
+			<string>enableDecoyMarkers</string>
+			<key>default</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Trusted Domain Backup</string>
+			<key>footerText</key>
+			<string>Only trusted domains are copied or imported. A trusted site skips most protections.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Copy Rules to Clipboard</string>
+			<key>action</key>
+			<string>exportRules</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Import Rules from Clipboard</string>
+			<key>action</key>
+			<string>importRules</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>PolicyShield 4.0.0</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Reset to Defaults</string>
+			<key>action</key>
+			<string>resetDefaults</string>
+		</dict>
+	</array>
+</dict>
+</plist>
