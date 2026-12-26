@@ -1,12 +1,13 @@
-# PolicyShield 4.1
+# PolicyShield 4.2
 
-Local privacy and security hardening for jailbroken iOS, rootless (15+) and rootful (13–14). No subscription, no PolicyShield server, and it leaves the VPN slot free.
+Local privacy and security hardening for jailbroken iOS, rootless and RootHide (15+) and rootful (13–14). No subscription, no PolicyShield server, and it leaves the VPN slot free.
 
-> **Status:** 4.1 builds both packages. Rootful iOS 13–14 has not been tested on a device.
+> **Status:** 4.2 builds all three packages. RootHide and rootful have not been tested on a device.
 
 ## Requirements
 
-- Rootless jailbreak on iOS 15 or later (`iphoneos-arm64` package), or rootful jailbreak on iOS 13–14 (`iphoneos-arm` package)
+- Rootless jailbreak on iOS 15 or later (`iphoneos-arm64` package), rootful jailbreak on iOS 13–14 (`iphoneos-arm` package), or RootHide on iOS 15 or later (`iphoneos-arm64e` package)
+- On RootHide, apps that you have hidden from the jailbreak do not load PolicyShield
 - Selective JIT Lockdown needs iOS 16; on older versions only its pop-up blocking applies
 - On iOS 13, photo metadata removal may not apply to Safari uploads
 - `mobilesubstrate` (or a compatible provider such as ElleKit) and `preferenceloader`
@@ -95,16 +96,17 @@ PolicyShield's own download is the blocklist update, which connects to GitHub.
 
 ## Building
 
-**GitHub Actions:** run **Build PolicyShield**, then download `PolicyShield-rootless-deb` or `PolicyShield-rootful-deb`.
+**GitHub Actions:** run **Build PolicyShield**, then download `PolicyShield-rootless-deb`, `PolicyShield-roothide-deb` or `PolicyShield-rootful-deb`.
 
 **Manually:** you need [Theos](https://theos.dev), `ldid`, `dpkg` and `iPhoneOS16.5.sdk` from [theos/sdks](https://github.com/theos/sdks).
 
 ```sh
 make clean package FINALPACKAGE=1              # rootless: on macOS with Xcode
+make clean package FINALPACKAGE=1 ROOTHIDE=1   # RootHide: on macOS, with github.com/roothide/theos
 make clean package FINALPACKAGE=1 ROOTFUL=1    # rootful: Linux toolchain or Xcode 11.7
 ```
 
-The two need different arm64e ABIs, so don't swap the toolchains.
+Rootful needs a different arm64e ABI from the other two, so don't swap the toolchains.
 
 ## License
 
