@@ -1,0 +1,31 @@
+THEOS_PACKAGE_SCHEME = rootless
+ARCHS = arm64 arm64e
+# Preferences.framework is private: build with an SDK from github.com/theos/sdks.
+TARGET = iphone:clang:16.5:15.0
+INSTALL_TARGET_PROCESSES = Preferences MobileSafari MobileMail MobileSMS
+
+include $(THEOS)/makefiles/common.mk
+
+TWEAK_NAME = PolicyShield PolicyShieldClipboard PolicyShieldShields
+
+PolicyShield_FILES = PolicyManager.m EventLogger.m Blocklist.m WebKitHooks.xm NotificationHooks.xm DecoyHooks.xm
+PolicyShield_CFLAGS = -fobjc-arc -Wall
+PolicyShield_FRAMEWORKS = UIKit Foundation WebKit UserNotifications
+
+PolicyShieldClipboard_FILES = PolicyManager.m EventLogger.m ClipboardHooks.xm
+# Rename the shared classes so Safari, which loads both dylibs, has no duplicates.
+PolicyShieldClipboard_CFLAGS = -fobjc-arc -Wall -DPSPolicy=PSClipPolicy -DPSEventLog=PSClipEventLog -DPSPolicyDidChangeNotification=PSClipPolicyDidChangeNotification
+PolicyShieldClipboard_FRAMEWORKS = UIKit Foundation QuartzCore
+
+PolicyShieldShields_FILES = PolicyManager.m EventLogger.m Blocklist.m NetworkHooks.xm MessageHooks.xm MediaHooks.xm
+# Safari loads all three dylibs, so each needs its own class names.
+PolicyShieldShields_CFLAGS = -fobjc-arc -Wall -DPSPolicy=PSShieldPolicy -DPSEventLog=PSShieldEventLog -DPSPolicyDidChangeNotification=PSShieldPolicyDidChangeNotification -DPSBlocklist=PSShieldBlocklist
+PolicyShieldShields_FRAMEWORKS = UIKit Foundation WebKit LinkPresentation ImageIO UniformTypeIdentifiers
+
+include $(THEOS_MAKE_PATH)/tweak.mk
+
+SUBPROJECTS += PolicyShieldPrefs
+include $(THEOS_MAKE_PATH)/aggregate.mk
+
+before-package::
+	$(ECHO_NOTHING)chmod 0755 $(THEOS_STAGING_DIR)/DEBIAN/postinst$(ECHO_END)

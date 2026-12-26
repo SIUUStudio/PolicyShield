@@ -1,0 +1,9 @@
+Package: com.policyshield.tweak
+Name: PolicyShield
+Version: 4.0.0
+Architecture: iphoneos-arm64
+Description: Privacy and security hardening for Safari, Mail, Messages, apps, photos and the clipboard.
+Maintainer: PolicyShield
+Author: PolicyShield
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
