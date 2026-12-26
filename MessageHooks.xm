@@ -39,6 +39,15 @@ static BOOL PSRefusePreview(NSURL *url, void (^handler)(LPLinkMetadata *, NSErro
     if (!PSRefusePreview(url, handler)) %orig;
 }
 
+%end
+
+%end
+
+// Added in iOS 15, so only hooked where it exists.
+%group RequestPreviews
+
+%hook LPMetadataProvider
+
 - (void)startFetchingMetadataForRequest:(NSURLRequest *)request
                       completionHandler:(void (^)(LPLinkMetadata *, NSError *))handler {
     if (!PSRefusePreview(request.URL, handler)) %orig;
@@ -101,6 +110,9 @@ static UIViewController *PSTopController(void) {
         if (!messages && !PSHIsThirdPartyApp()) return;
         [PSPolicy start];
         %init(Previews);
+        if ([LPMetadataProvider instancesRespondToSelector:NSSelectorFromString(@"startFetchingMetadataForRequest:completionHandler:")]) {
+            %init(RequestPreviews);
+        }
         if (messages) %init(MessagesLinks);
     }
 }

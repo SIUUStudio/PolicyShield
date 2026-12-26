@@ -1,6 +1,6 @@
 #import <UIKit/UIKit.h>
 #import <ImageIO/ImageIO.h>
-#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+#import <CoreServices/UTType.h>
 #import <substrate.h>
 #import "PolicyManager.h"
 #import "Shared/PSShared.h"
@@ -14,9 +14,17 @@ static BOOL PSStripActive(void) {
     return policy.stripPhotoMetadata && !(bundle && [policy.shieldExemptApps containsObject:bundle]);
 }
 
+// UniformTypeIdentifiers needs iOS 14, so use the C functions (deprecated in 15).
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 static BOOL PSIsImageType(NSString *identifier) {
-    return [[UTType typeWithIdentifier:identifier] conformsToType:UTTypeImage];
+    return identifier && UTTypeConformsTo((__bridge CFStringRef)identifier, CFSTR("public.image"));
 }
+
+static BOOL PSIsLosslessType(NSString *identifier) {
+    return [@[@"public.jpeg", @"public.png", @"public.tiff"] containsObject:identifier];
+}
+#pragma clang diagnostic pop
 
 static BOOL PSIsClean(CGImageSourceRef source) {
     size_t count = CGImageSourceGetCount(source);
@@ -99,8 +107,8 @@ static NSData *PSSanitized(NSData *data) {
     } else {
         for (NSInteger method = PSLossless; !result && method <= PSDecode; method++) {
             // The lossless copy is not supported for HEIC.
-            if (method == PSLossless && (![@[UTTypeJPEG.identifier, UTTypePNG.identifier, UTTypeTIFF.identifier]
-                    containsObject:(__bridge NSString *)type] || CGImageSourceGetCount(source) != 1)) continue;
+            if (method == PSLossless && (!PSIsLosslessType((__bridge NSString *)type) ||
+                                         CGImageSourceGetCount(source) != 1)) continue;
             NSData *candidate = PSRewriteImage(source, type, (PSStripMethod)method);
             CGImageSourceRef check = candidate ? CGImageSourceCreateWithData((__bridge CFDataRef)candidate, NULL) : NULL;
             if (check && PSIsClean(check)) result = candidate;
