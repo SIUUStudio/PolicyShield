@@ -1,5 +1,12 @@
 #import <Foundation/Foundation.h>
+// Where jailbreak files live depends on the package being built.
+#ifdef PS_ROOTHIDE
+#import <roothide.h>
+#define PSHRootPath(path) jbroot(path)
+#else
 #import <rootless.h>
+#define PSHRootPath(path) ROOT_PATH_NS(path)
+#endif
 #import <notify.h>
 #import <arpa/inet.h>
 
@@ -9,16 +16,16 @@
 #define PSH_VALID   (1ULL << 63)
 
 static inline NSString *PSHPrefsPath(void) {
-    return ROOT_PATH_NS(@"/var/mobile/Library/Preferences/com.policyshield.prefs.plist");
+    return PSHRootPath(@"/var/mobile/Library/Preferences/com.policyshield.prefs.plist");
 }
 
 // Domain lists written by Settings: sorted, lowercase, one domain per line.
 static inline NSString *PSHBlocklistPath(void) {
-    return ROOT_PATH_NS(@"/var/mobile/Library/Preferences/com.policyshield.blocklist.txt");
+    return PSHRootPath(@"/var/mobile/Library/Preferences/com.policyshield.blocklist.txt");
 }
 // The ad/tracker subset, small enough to compile into WebKit content rules.
 static inline NSString *PSHWebBlocklistPath(void) {
-    return ROOT_PATH_NS(@"/var/mobile/Library/Preferences/com.policyshield.blocklist.web.txt");
+    return PSHRootPath(@"/var/mobile/Library/Preferences/com.policyshield.blocklist.web.txt");
 }
 
 // Order defines the bit layout of the notify state word. Append only.
