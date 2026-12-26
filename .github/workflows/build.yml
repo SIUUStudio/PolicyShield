@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  rootless:
     runs-on: macos-15
     timeout-minutes: 30
     env:
@@ -58,5 +58,35 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: PolicyShield-rootless-deb
+          path: packages/*.deb
+          if-no-files-found: error
+
+  # Rootful, iOS 13-14: the Linux toolchain emits the old arm64e ABI those need.
+  rootful:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      THEOS: ${{ github.workspace }}/../theos
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y fakeroot rsync perl
+
+      - name: Install Theos, toolchain and SDK
+        run: |
+          git clone --recursive --depth 1 --shallow-submodules https://github.com/theos/theos.git "$THEOS"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$RUNNER_TEMP/sdks"
+          git -C "$RUNNER_TEMP/sdks" sparse-checkout set iPhoneOS16.5.sdk
+          cp -R "$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk" "$THEOS/sdks/"
+          mkdir -p "$THEOS/toolchain"
+          curl -sSfL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar xJ -C "$THEOS/toolchain"
+
+      - name: Build package
+        run: make clean package FINALPACKAGE=1 ROOTFUL=1
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PolicyShield-rootful-deb
           path: packages/*.deb
           if-no-files-found: error
