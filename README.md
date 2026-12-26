@@ -2,7 +2,7 @@
 
 Local privacy and security hardening for rootless jailbroken iOS. No subscription, no PolicyShield server, and it leaves the VPN slot free.
 
-> **Status:** 4.0 builds, but its new features have not yet been verified on a device.
+> **Status:** Tested on iPad 9th gen, iPadOS 16.5. Rough edges may remain.
 
 ## Requirements
 
